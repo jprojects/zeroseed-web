@@ -2,7 +2,7 @@
 
 // Redes: pon aquí la dirección de cada cuenta. Sin dirección, sus botones no se enseñan.
 const SOCIAL = {
-  tiktok: "",   // p. ej. "https://www.tiktok.com/@zeroseed"
+  tiktok: "https://www.tiktok.com/@zeroseed_game",
 };
 
 // El español está escrito en index.html; aquí, el inglés. Las claves son los data-i18n.
