@@ -1,0 +1,231 @@
+/* Zero Seed — la web. Paleta y fuente del juego (tools/palette.py y Pixel Operator, CC0). */
+
+@font-face {
+  font-family: "Pixel Operator";
+  src: url("../assets/fonts/PixelOperator.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixel Operator";
+  src: url("../assets/fonts/PixelOperator-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --ink: #241e1e;
+  --bark-dark: #443830;
+  --stone-dark: #58534a;
+  --rust-dark: #75210e;
+  --rust: #873018;
+  --concrete: #b2acac;
+  --blood: #c24723;
+  --sand: #d1cbab;
+  --spore-shadow: #0f3a3a;
+  --spore-dark: #136b5e;
+  --spore-glow: #3fdcb0;
+  --spore-light: #8ff7d6;
+
+  --px: 4px;            /* un píxel del juego a la escala de los bordes */
+  --wide: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--sand);
+  font-family: "Pixel Operator", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+img, video { image-rendering: pixelated; display: block; max-width: 100%; }
+
+a { color: var(--spore-glow); }
+a:hover { color: var(--spore-light); }
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 32px; }
+h3 { font-size: 32px; color: var(--sand); }
+p { margin: 0 0 16px; }
+em { font-style: normal; color: var(--blood); font-weight: 700; }
+strong { color: var(--spore-glow); }
+
+/* Borde «pixelado» (sin esquinas) hecho con sombras. */
+.pixel-frame, .phone, .clip video, .feature img, .btn {
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--black),
+    0 var(--px) 0 0 var(--black),
+    calc(var(--px) * -1) 0 0 0 var(--black),
+    var(--px) 0 0 0 var(--black);
+}
+
+/* ---------- Barra de arriba ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px;
+  padding: 8px 24px;
+  background: rgba(36, 30, 30, 0.92);
+  border-bottom: var(--px) solid var(--black);
+}
+.bar-logo img { width: 92px; height: 27px; opacity: 0; transition: opacity .2s; }
+.bar.scrolled .bar-logo img { opacity: 1; }
+.bar-nav { display: flex; gap: 24px; margin-left: auto; }
+.bar-nav a { color: var(--concrete); text-decoration: none; }
+.bar-nav a:hover { color: var(--sand); }
+.lang { display: flex; gap: 4px; }
+.lang button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: transparent; color: var(--stone-dark);
+  border: 0; padding: 0 6px;
+}
+.lang button[aria-pressed="true"] { color: var(--spore-glow); }
+.lang button:hover { color: var(--sand); }
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: min(calc(100vh - 48px), 760px);
+  display: grid; place-items: center;
+  text-align: center;
+  padding: 64px 24px;
+}
+.hero-bg {
+  position: absolute; inset: -16px;
+  background: url("../assets/img/shots/horde.png") center / cover no-repeat;
+  image-rendering: pixelated;
+  filter: brightness(.38) saturate(.9);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+.hero::after {   /* se funde con el fondo por abajo */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 160px;
+  background: linear-gradient(transparent, var(--ink));
+}
+@keyframes drift { from { transform: scale(1.04) translateY(0); } to { transform: scale(1.04) translateY(-12px); } }
+.hero-inner { position: relative; z-index: 1; max-width: 720px; }
+.hero h1 { margin: 0 0 24px; }
+.hero-logo { width: 552px; height: auto; margin: 0 auto; }   /* ×6 */
+.tagline { font-size: 32px; font-weight: 700; color: var(--sand); margin-bottom: 24px; }
+.hero-pitch { font-size: 16px; color: var(--concrete); margin-bottom: 32px; }
+.hero-pitch em { color: var(--blood); }
+.hero-actions { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+.soon { margin: 0; }
+.soon span {
+  display: inline-block; padding: 4px 12px;
+  color: var(--spore-glow); border: 2px solid var(--spore-dark);
+  animation: pulse 2.4s steps(2) infinite;
+}
+@keyframes pulse { 50% { color: var(--spore-light); border-color: var(--spore-glow); } }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  font: inherit; font-weight: 700; font-size: 16px;
+  padding: 8px 20px;
+  color: var(--sand); background: var(--bark-dark);
+  text-decoration: none; cursor: pointer;
+  margin: var(--px);
+}
+.btn:hover { background: var(--stone-dark); color: var(--sand); }
+.btn:active { transform: translateY(2px); }
+.btn-main { background: var(--rust); }
+.btn-main:hover { background: var(--blood); }
+[data-social]:not([href]) { display: none; }   /* sin cuenta puesta, no se enseña */
+
+/* ---------- Tráiler ---------- */
+.trailer {
+  max-width: var(--wide); margin: 0 auto;
+  padding: 96px 24px;
+  display: grid; grid-template-columns: 324px 1fr; gap: 64px; align-items: center;
+}
+.phone { background: var(--black); margin: var(--px); }
+.phone video { width: 324px; height: 576px; background: var(--black); }
+.trailer-text h2 { color: var(--sand); }
+.trailer-text p { color: var(--concrete); max-width: 52ch; }
+
+/* ---------- Secciones ---------- */
+.section-title { text-align: center; }
+.section-sub { text-align: center; color: var(--concrete); margin-bottom: 48px; }
+
+.features {
+  max-width: var(--wide); margin: 0 auto; padding: 64px 24px;
+}
+.features .section-title { margin-bottom: 64px; }
+.feature {
+  display: grid; grid-template-columns: 480px 1fr; gap: 48px; align-items: center;
+  margin-bottom: 80px;
+}
+.feature:nth-of-type(even) { grid-template-columns: 1fr 480px; }
+.feature:nth-of-type(even) img { order: 2; }
+.feature img { width: 480px; height: 270px; margin: var(--px); }
+.feature h3::before { content: "› "; color: var(--blood); }
+.feature p { color: var(--concrete); }
+
+/* ---------- Clips ---------- */
+.clips {
+  padding: 64px 24px 96px;
+  background: var(--black);
+  border-top: var(--px) solid var(--bark-dark);
+  border-bottom: var(--px) solid var(--bark-dark);
+}
+.clips .section-title { margin-top: 16px; }
+.clip-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fill, 216px); gap: 40px 32px; justify-content: center;
+}
+.clip { margin: 0; }
+.clip video { width: 216px; height: 384px; background: var(--ink); margin: var(--px); }
+.clip figcaption { text-align: center; margin-top: 12px; color: var(--sand); font-weight: 700; }
+
+/* ---------- Síguelo ---------- */
+.follow { text-align: center; padding: 96px 24px; }
+.follow-icon { width: 128px; height: 128px; margin: 0 auto 24px; }
+.follow p { color: var(--concrete); }
+
+/* ---------- Pie ---------- */
+.footer {
+  text-align: center; color: var(--stone-dark);
+  padding: 48px 24px 64px;
+  border-top: var(--px) solid var(--black);
+}
+.footer img { width: 184px; height: auto; margin: 0 auto; opacity: .7; }
+.footer a { color: var(--concrete); }
+.credits { max-width: 640px; margin: 0 auto 24px; text-align: left; }
+.credits summary { cursor: pointer; text-align: center; color: var(--concrete); }
+.credits ul { list-style: none; padding: 16px 0 0; margin: 0; columns: 2; column-gap: 32px; }
+.credits li { margin-bottom: 4px; break-inside: avoid; }
+.copy { margin: 0; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 900px) {
+  .trailer { grid-template-columns: 1fr; justify-items: center; gap: 40px; padding-top: 64px; }
+  .trailer-text { text-align: center; }
+  .trailer-text p { margin-left: auto; margin-right: auto; }
+  .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; justify-items: center; text-align: center; }
+  .feature:nth-of-type(even) img { order: 0; }
+  .feature img { width: 100%; max-width: 480px; height: auto; }
+}
+@media (max-width: 600px) {
+  .bar-nav { display: none; }
+  .lang { margin-left: auto; }
+  .hero-logo { width: 276px; }   /* ×3 */
+  .clip-grid { grid-template-columns: repeat(2, minmax(0, 216px)); gap: 24px 16px; }
+  .clip video { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  .credits ul { columns: 1; }
+}
+@media (max-width: 380px) {
+  .phone video { width: 270px; height: 480px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .soon span { animation: none; }
+  html { scroll-behavior: auto; }
+}

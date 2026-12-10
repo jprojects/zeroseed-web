@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Seed — Cultiva. Escucha. Sobrevive.</title>
+<meta name="description" content="Zero Seed: un juego de granja en pixel art en un mundo lleno de zombis que no ven bien, pero lo oyen todo. Próximamente en PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeroseed.net/">
+<meta property="og:title" content="Zero Seed — Cultiva. Escucha. Sobrevive.">
+<meta property="og:description" content="Un juego de granja en pixel art en un mundo lleno de zombis que no ven bien, pero lo oyen todo.">
+<meta property="og:image" content="https://zeroseed.net/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/PixelOperator.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar-logo" href="#top" aria-label="Zero Seed"><img src="assets/img/logo.png" alt="Zero Seed" width="92" height="27"></a>
+  <nav class="bar-nav">
+    <a href="#trailer" data-i18n="nav_trailer">Tráiler</a>
+    <a href="#game" data-i18n="nav_game">El juego</a>
+    <a href="#clips" data-i18n="nav_clips">Clips</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1><img class="hero-logo" src="assets/img/logo.png" alt="Zero Seed" width="92" height="27"></h1>
+      <p class="tagline" data-i18n="tagline">Cultiva. Escucha. Sobrevive.</p>
+      <p class="hero-pitch" data-i18n="hero_pitch">Un juego de granja en pixel art en un mundo lleno de zombis.<br>No ven bien… pero lo oyen <em>todo</em>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="#trailer" data-i18n="cta_trailer">Ver el tráiler</a>
+        <a class="btn" data-social="tiktok" target="_blank" rel="noopener" data-i18n="cta_tiktok">Síguelo en TikTok</a>
+      </div>
+      <p class="soon"><span data-i18n="soon">Próximamente en PC</span></p>
+    </div>
+  </section>
+
+  <section id="trailer" class="trailer">
+    <div class="phone">
+      <video data-clip="trailer" controls playsinline preload="none"
+        poster="assets/video/trailer_es.png" src="assets/video/trailer_es.mp4"></video>
+    </div>
+    <div class="trailer-text">
+      <h2 data-i18n="about_title">El mundo se acabó.<br>Tu huerto, no.</h2>
+      <p data-i18n="about_1">Llegas a una granja abandonada con una azada, un puñado de semillas y una radio que apenas suena. De día aras, riegas y cosechas. Cuando suena la sirena, toca encerrarse.</p>
+      <p data-i18n="about_2">Los zombis de <strong>Zero Seed</strong> casi no ven, pero oyen cada paso, cada disparo y cada golpe de pala. Correr, disparar o toser en mal momento puede traerte a toda la zona.</p>
+      <p data-i18n="about_3">Y bajo la tierra crece algo más: un hongo que hace que el huerto dé más que nunca… y que también te puede infectar a ti.</p>
+    </div>
+  </section>
+
+  <section id="game" class="features">
+    <h2 class="section-title" data-i18n="features_title">Qué hay en Zero Seed</h2>
+
+    <article class="feature">
+      <img src="assets/img/shots/farm_day.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_farm_t">Cultiva</h3>
+        <p data-i18n="f_farm">Patatas, tomates, trigo, calabazas… Riega, abona, cría gallinas y cocina con lo que siembras. Y no te olvides de comer y beber: con hambre o sed no te recuperas de nada.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <img src="assets/img/shots/noise.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_noise_t">Escucha</h3>
+        <p data-i18n="f_noise">Todo hace ruido y el ruido se propaga. Ve de puntillas, usa el cuchillo en vez de la pistola y, si no queda otra, lanza una bengala para llevártelos lejos.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <img src="assets/img/shots/horde.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_night_t">Sobrevive a la noche</h3>
+        <p data-i18n="f_night">Cada noche vienen más, y algunas noches viene una horda. Refuerza las vallas, coloca trampas y faroles… y reza para que no aparezca el Coloso.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <img src="assets/img/shots/fungus.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_fungus_t">El hongo</h3>
+        <p data-i18n="f_fungus">Abona con lo que dejan los zombis y la tierra se infecta: cosechas más grandes y cultivos mutantes que brillan, apestan o explotan. Pero el hongo no se queda solo en el huerto.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <img class="lang-img" data-src-es="assets/img/shots/town_es.png" data-src-en="assets/img/shots/town_en.png"
+        src="assets/img/shots/town_es.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_town_t">El pueblo</h3>
+        <p data-i18n="f_town">Un puñado de supervivientes resiste tras una barricada. Cada uno tiene su historia, sus encargos y sus regalos favoritos. Gánate su amistad y te abrirán puertas… algunas, literalmente.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <img class="lang-img" data-src-es="assets/img/shots/fishing_es.png" data-src-en="assets/img/shots/fishing_en.png"
+        src="assets/img/shots/fishing_es.png" alt="" width="480" height="270" loading="lazy">
+      <div>
+        <h3 data-i18n="f_explore_t">Explora</h3>
+        <p data-i18n="f_explore">El supermercado saqueado, el pantano, la costa, el bosque viejo, una mina a oscuras… Pesca, rebusca, pelea y vuelve antes de que anochezca. O no vuelvas.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="clips" class="clips">
+    <h2 class="section-title" data-i18n="clips_title">Clips</h2>
+    <p class="section-sub" data-i18n="clips_sub">Trocitos del juego, tal cual se juegan.</p>
+    <div class="clip-grid">
+      <figure class="clip">
+        <video data-clip="no_noise" controls playsinline preload="none" poster="assets/video/no_noise_es.png" src="assets/video/no_noise_es.mp4"></video>
+        <figcaption data-i18n="c_no_noise">No hagas ruido</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="cough" controls playsinline preload="none" poster="assets/video/cough_es.png" src="assets/video/cough_es.mp4"></video>
+        <figcaption data-i18n="c_cough">La tos</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="fungus" controls playsinline preload="none" poster="assets/video/fungus_es.png" src="assets/video/fungus_es.mp4"></video>
+        <figcaption data-i18n="c_fungus">El hongo</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="horde" controls playsinline preload="none" poster="assets/video/horde_es.png" src="assets/video/horde_es.mp4"></video>
+        <figcaption data-i18n="c_horde">Noche de horda</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="mine" controls playsinline preload="none" poster="assets/video/mine_es.png" src="assets/video/mine_es.mp4"></video>
+        <figcaption data-i18n="c_mine">La vieja mina</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="fishing" controls playsinline preload="none" poster="assets/video/fishing_es.png" src="assets/video/fishing_es.mp4"></video>
+        <figcaption data-i18n="c_fishing">La pesca</figcaption>
+      </figure>
+      <figure class="clip">
+        <video data-clip="town" controls playsinline preload="none" poster="assets/video/town_es.png" src="assets/video/town_es.mp4"></video>
+        <figcaption data-i18n="c_town">El pueblo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="follow">
+    <img class="follow-icon" src="assets/img/icon.png" alt="" width="128" height="128">
+    <h2 data-i18n="follow_title">Zero Seed está en desarrollo</h2>
+    <p data-i18n="follow_text">Cada semana hay algo nuevo. Síguelo para ver cómo crece.</p>
+    <a class="btn btn-main" data-social="tiktok" target="_blank" rel="noopener" data-i18n="cta_tiktok">Síguelo en TikTok</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p><img src="assets/img/logo.png" alt="Zero Seed" width="92" height="27"></p>
+  <p data-i18n="made_with">Hecho con Godot.</p>
+  <details class="credits">
+    <summary data-i18n="credits_title">Créditos del arte y el sonido</summary>
+    <ul>
+      <li><a href="https://ittaimanero.itch.io/zombie-apocalypse-tileset">Zombie Apocalypse Tileset</a> — Ittai Manero</li>
+      <li><a href="https://chuckyassets.itch.io/modern-supermarket-tileset">Modern Shops &amp; Supermarket Interiors</a> — Art by Chucky Assets</li>
+      <li><a href="https://daniilpixel.itch.io/furnipixel">Furnipixel</a> — DaniilPixel</li>
+      <li><a href="https://shaade.itch.io/pixelplants">Pixel Plants</a> — Shaade</li>
+      <li><a href="https://manjarcraft.itch.io/furniture">Furniture [16x16]</a> — Manjar Craft</li>
+      <li><a href="https://stiill20161.itch.io/gold-and-rails">Gold &amp; Rails</a> — stiill20161</li>
+      <li><a href="https://moranovo.itch.io/80fishing-icons-asset-pack">Fishing icons</a> — <a href="https://moranovo.itch.io/">Moran</a></li>
+      <li><a href="https://henrysoftware.itch.io/pixel-food">Free Pixel Food!</a> — Henry Software</li>
+      <li><a href="https://www.dafont.com/pixel-operator.font">Pixel Operator</a> — Jayvee Enaguas</li>
+      <li><a href="https://yukipixels.itch.io/boldpixels">BoldPixels Font</a> — Yūki</li>
+      <li data-i18n="credits_audio">Música y efectos de sonido: <a href="https://pixabay.com">Pixabay</a></li>
+    </ul>
+  </details>
+  <p class="copy">© 2026 Zero Seed</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
